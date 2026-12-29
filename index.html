@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Traiettoria simulatore di guida</title>
+<meta name="claude:search" content="Videogioco di auto 3D nel browser: simulatore con cinque auto, cinque tracciati ispirati a circuiti reali, meteo variabile, ora del giorno, prove libere, gara e weekend completo. Si guida con tastiera, gamepad, volante o touch.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800&family=Saira+Semi+Condensed:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Vista 3D"></canvas>
+
+<main id="menu" hidden>
+  <header id="brand"><h1>Traiettoria</h1><p id="carname"></p></header>
+  <section id="panel" aria-label="Impostazioni della sessione">
+    <nav id="tabs" role="tablist" aria-label="Sezioni"></nav>
+    <div id="page" role="tabpanel" tabindex="-1"></div>
+    <footer><p id="recap"></p><button id="go" class="go">Scendi in pista</button></footer>
+  </section>
+</main>
+
+<div id="hud" hidden>
+  <div id="hl"><div id="posbox"><b id="hpos"></b><span id="hlap"></span></div><ol id="board"></ol></div>
+  <div id="hc"><div id="lights" hidden><i></i><i></i><i></i><i></i><i></i></div><div id="flag" hidden></div><div id="msg" role="status"></div></div>
+  <div id="hr"><canvas id="map" width="320" height="320"></canvas><dl id="times"><dt>Giro</dt><dd id="tcur"></dd><dt>Ultimo</dt><dd id="tlast"></dd><dt>Migliore</dt><dd id="tbest"></dd></dl><div id="sects"><i></i><i></i><i></i></div></div>
+  <div id="delta"></div>
+  <canvas id="tyres" width="300" height="300"></canvas>
+  <canvas id="dash" width="720" height="260"></canvas>
+  <div id="touch" hidden>
+    <div id="tsteer" aria-label="Sterzo"><span></span></div>
+    <button id="tbrk" aria-label="Freno">Freno</button><button id="tgas" aria-label="Acceleratore">Gas</button>
+    <div id="tshift" hidden><button data-a="down" aria-label="Scala marcia">−</button><button data-a="up" aria-label="Sali di marcia">+</button></div>
+  </div>
+  <div id="hbtn"><button data-a="camera">Vista</button><button data-a="pit">Box</button><button data-a="reset">Reset</button><button data-a="pause">Pausa</button></div>
+</div>
+
+<div id="over" hidden><section id="sheet" role="dialog" aria-modal="true" aria-labelledby="shead"></section></div>
+<div id="load"><div><p id="lname">Traiettoria</p><div id="lbar"><i></i></div><p id="lstep">Preparo il piazzale</p></div></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
